@@ -1075,7 +1075,7 @@ LL.start(({ products, categories, settings: S }) => {
       + (q ? ` <button class="chip" id="clearQ">${icon('close')} Clear search</button>` : '');
     drawPager(pages);
     $('#grid').innerHTML = n ? shown.map(p => card(p)).join('')
-      : `<div class="empty span-all">${icon('search')}<h3>Nothing here yet</h3><p>Try another category or search word.</p><a class="btn btn-dark" href="shop.html">See all wigs</a></div>`;
+      : `<div class="empty span-all">${icon('search')}<h3>Out of Stock</h3><p>Try another category or search word.</p><a class="btn btn-dark" href="shop.html">See all wigs</a></div>`;
     const cq = $('#clearQ'); if (cq) cq.onclick = () => { q = ''; page = 1; update(); };
 
     const u = new URLSearchParams();
