@@ -844,7 +844,7 @@ const LL = (() => {
     const vatPct = Math.max(0, Math.min(100, +String(S.vat_percent || 0).replace('%', '') || 0));
     const vatOnShip = !/^(false|no|n|0)$/i.test(String(S.vat_on_shipping === undefined ? '' : S.vat_on_shipping).trim());
     const vat = vatPct ? Math.round((Math.max(0, sub - disc) + (vatOnShip ? ship : 0)) * vatPct) / 100 : 0;
-    return { lines, sub, disc, ship, vat, vatPct, total: Math.round(Math.max(0, sub - disc + ship + vat) * 100) / 100, count: lines.reduce((a, l) => a + l.qty, 0) };
+    return { lines, sub, disc, ship, vat, vatPct, vatLabel: (S.vat_label || 'VAT') + ' (' + vatPct + '%)', total: Math.round(Math.max(0, sub - disc + ship + vat) * 100) / 100, count: lines.reduce((a, l) => a + l.qty, 0) };
   }
   const wish = () => store.get('ll_wish', []);
   const inWish = id => wish().includes(String(id));
@@ -1049,7 +1049,7 @@ LL.start(({ settings: S }) => {
     $('#sShip').textContent = money(t.ship);
     $('#sDisc').textContent = '– ' + money(t.disc);
     $('#sVatRow').style.display = t.vat ? '' : 'none';
-    $('#sVatLbl').textContent = (DATA.settings.vat_label || 'VAT') + ' (' + t.vatPct + '%)';
+    $('#sVatLbl').textContent = t.vatLabel;
     $('#sVat').textContent = money(t.vat);
     $('#sCode').innerHTML = promo ? `(${esc(promo.code)}) <button type="button" id="rmPromo">remove</button>` : '';
     $('#sTotal').textContent = money(t.total);
